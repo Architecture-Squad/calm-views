@@ -13,7 +13,7 @@ The JSON is the only source of truth. The diagrams are generated, never drawn by
 Clone this repository into your personal skills folder. It needs Node, which the CALM tool also uses.
 
 ```
-git clone https://github.com/humaamrahman/calm-views.git ~/.claude/skills/calm-views
+git clone https://github.com/Architecture-Squad/calm-views.git ~/.claude/skills/calm-views
 ```
 
 In PowerShell, use `"$HOME\.claude\skills\calm-views"` as the folder. To update, run `git pull` there.

@@ -37,3 +37,7 @@ The extra `metadata` fields are this skill's own convention, not part of the CAL
 1. Add a section to the template, and any new fields to the table in `SKILL.md`.
 2. If a missing field would leave a blank, add a check to `check-views.mjs`.
 3. Try it on a real model and look at the rendered diagrams before committing.
+
+## Licence
+
+Copyright 2026 Humaam Rahman. Licensed under the [Apache License 2.0](LICENSE).

@@ -17,7 +17,7 @@ If the project has the bundled `calm` skill, use it for general CALM modelling a
 
 ## Files
 
-- `assets/diagrams.template.md`: the template to copy into the project.
+- `assets/diagrams.template.hbs`: the template to copy into the project. Keep the `.hbs` ending: as `.md`, GitHub tries to draw its unfinished diagram and shows an error.
 - `scripts/check-views.mjs`: finds gaps that `calm validate` doesn't, because validation checks structure and not whether the views can be drawn. Needs only Node.
 
 ## Steps
@@ -62,7 +62,7 @@ Word each relationship description so that "source, description, destination" re
 
 ### 3. Add the template
 
-Copy `assets/diagrams.template.md` next to the model. If the project already has a template, merge the technical view into it and keep the project's own sections. Then replace:
+Copy `assets/diagrams.template.hbs` next to the model. If the project already has a template, merge the technical view into it and keep the project's own sections. Then replace:
 
 - `MODEL_FILE` with the model's file name.
 - `SYSTEM_NODE_ID` with the ID of the node that stands for the whole product, so that it isn't listed as one of its own parts. If there isn't one, leave it.
@@ -74,9 +74,9 @@ The checker fills in `HIGH_LEVEL_RELATIONSHIPS`.
 Run these from the project root. Use the CALM CLI version the project already uses. This was tested with 1.77.0.
 
 ```
-node <this skill's folder>/scripts/check-views.mjs <model.json> <template.md> --fix
+node <this skill's folder>/scripts/check-views.mjs <model.json> <template.hbs> --fix
 npx --yes @finos/calm-cli@1.77.0 validate -a <model.json> --strict -f pretty
-npx --yes @finos/calm-cli@1.77.0 docify -a <model.json> --template <template.md> -o <diagrams.md>
+npx --yes @finos/calm-cli@1.77.0 docify -a <model.json> --template <template.hbs> -o <diagrams.md>
 ```
 
 `--fix` changes only the list of relationships in the template's high-level view. Without it, the checker changes nothing.
@@ -86,7 +86,7 @@ npx --yes @finos/calm-cli@1.77.0 docify -a <model.json> --template <template.md>
 Text that looks right can still draw badly. Render to a temporary folder outside the project, and look at both views:
 
 ```
-npx --yes @finos/calm-cli@1.77.0 docify -a <model.json> --template <template.md> -o <temp>/diagrams.md --export-diagrams png --browser-path <path to Chrome or Edge>
+npx --yes @finos/calm-cli@1.77.0 docify -a <model.json> --template <template.hbs> -o <temp>/diagrams.md --export-diagrams png --browser-path <path to Chrome or Edge>
 ```
 
 Check that boxes nest correctly, labels are readable, every arrow has a protocol, and the high-level view is still simple.

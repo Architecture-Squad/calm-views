@@ -27,7 +27,7 @@ In a project with a CALM JSON file, type `/calm-views`, or ask for a technical a
 | File | Purpose |
 |---|---|
 | `SKILL.md` | The steps Claude follows, and the extra fields the views need |
-| `assets/diagrams.template.md` | The docify template |
+| `assets/diagrams.template.hbs` | The docify template |
 | `scripts/check-views.mjs` | Finds gaps that `calm validate` doesn't |
 
 The extra `metadata` fields are this skill's own convention, not part of the CALM standard. Tested with CALM CLI 1.77.0.

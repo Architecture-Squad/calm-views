@@ -1,11 +1,11 @@
 // Finds gaps that would leave blanks or wrong boxes in the views. Run "calm validate" as well: it checks the structure.
-// Usage: node check-views.mjs <model.json> <template.md> [--fix]
+// Usage: node check-views.mjs <model.json> <template.hbs> [--fix]
 import { readFileSync, writeFileSync } from 'node:fs'
 
 const fix = process.argv.includes('--fix')
 const [modelPath, templatePath] = process.argv.slice(2).filter((arg) => arg !== '--fix')
 if (!modelPath || !templatePath) {
-  console.error('Usage: node check-views.mjs <model.json> <template.md> [--fix]')
+  console.error('Usage: node check-views.mjs <model.json> <template.hbs> [--fix]')
   process.exit(2)
 }
 
